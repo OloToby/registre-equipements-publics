@@ -36,7 +36,4 @@ flowchart LR
 24 unit tests on indicators and rules; 28 end-to-end runs (14 scenarios, desktop and mobile).
 
 ## Known limitations
-See the in-app "Limites" page. Issues spotted on the screenshots, still to fix:
-- the public page shows the equipment type under "maintained by";
-- dashboard indicators do not match the values announced in the guide;
-- the map shows only one visible marker.
+See the in-app "Limites" page. Known defect: `npm run seed` fails on an already populated database (foreign key constraint); start from an empty database.

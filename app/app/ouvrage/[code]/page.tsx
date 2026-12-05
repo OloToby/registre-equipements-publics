@@ -107,10 +107,6 @@ export default async function FicheOuvragePage({ params }: Props) {
             </div>
           )}
           <div style={{ gridColumn: "1 / -1" }}>
-            <dt>Entretenu par</dt>
-            <dd>{ouvrage.typeOuvrage.nom}</dd>
-          </div>
-          <div style={{ gridColumn: "1 / -1" }}>
             <dt>Signalement en cours</dt>
             <dd>
               {ouvrage.signalements.length > 0

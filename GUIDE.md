@@ -71,10 +71,9 @@ Ce scénario simule une panne sur la pompe **EAU-004** à Sèdjro-village, de la
 4. Affecter le signalement EAU-004 au technicien
 
 ### Étape 6 — Commune : KPIs
-Sur la même page `/commune` :
-- **Disponibilité** : doit afficher ~83 % (1 ouvrage HS sur 6)
-- **Préventif** : commune D à < 60 % (zone rouge)
-- **Délai médian** : ~29 h pour le scénario
+Sur la même page `/commune` : les 7 indicateurs sont calculés à partir de la base.
+Leurs valeurs dépendent des actions déjà jouées ; juste après `npm run seed`, le délai médian
+et le coût affichent « — » tant qu'aucune intervention n'est close.
 
 ### Étape 7 — Commune : carte
 1. Menu → **Carte des ouvrages** ou URL **http://localhost:3000/commune/carte**
@@ -96,7 +95,7 @@ Sur la même page `/commune` :
 
 ### Étape 10 — Commune : vérification post-intervention
 1. Retour sur **http://localhost:3000/commune**
-2. Disponibilité remonte vers 88 % (EAU-004 de retour en service)
+2. Vérifier : le signalement a quitté la file « À traiter » et les indicateurs sont recalculés
 3. Stock pièce **pompe immergée** : 1 → 0 (alerte rouge)
 
 ### Étape 11 — Pôle : tableau comparatif

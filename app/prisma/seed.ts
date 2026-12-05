@@ -453,6 +453,16 @@ async function main() {
   // ── SNAPSHOT DE DÉMONSTRATION ────────────────────────────────────────────────
   // Sauvegardé après la création initiale pour le bouton "Rejouer le scénario"
   console.log("✅ Données de démonstration chargées.");
+  // Coordonnées fictives pour les ouvrages sans position (carte)
+  const sansPosition = await prisma.ouvrage.findMany({ where: { lat: null }, orderBy: { code: "asc" } });
+  for (let i = 0; i < sansPosition.length; i++) {
+    const o = sansPosition[i];
+    await prisma.ouvrage.update({
+      where: { id: o.id },
+      data: { lat: 6.39 + (i % 4) * 0.018, lng: 2.29 + Math.floor(i / 4) * 0.02 },
+    });
+  }
+
   console.log("   EAU-004 — Système d'eau de Sèdjro-village (scénario fil rouge)");
   console.log("   5 communes fictives — Pôle Atlantique/Littoral");
   console.log("   Comptes : admin@registre.bj / responsable@commune-a.bj / technicien@commune-a.bj / pole@atlantique.bj");

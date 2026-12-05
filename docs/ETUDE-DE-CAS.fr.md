@@ -36,7 +36,4 @@ flowchart LR
 24 tests unitaires sur les indicateurs et règles ; 28 exécutions de bout en bout (14 scénarios, bureau et mobile).
 
 ## Limites connues
-Voir la page « Limites » de l'application. Points relevés sur les captures, à corriger :
-- la fiche publique affiche le type d'ouvrage dans « Entretenu par » ;
-- les indicateurs du tableau de bord ne correspondent pas aux valeurs annoncées dans le mode d'emploi ;
-- la carte n'affiche qu'un seul marqueur visible.
+Voir la page « Limites » de l'application. Défaut connu : `npm run seed` échoue sur une base déjà remplie (contrainte de clé étrangère) ; il faut repartir d'une base vide.
